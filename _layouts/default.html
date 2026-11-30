@@ -24,6 +24,15 @@
 
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="638e25ff-8e39-457a-bd71-830666720dae"></script>
+  <script type="application/json" id="umami-events">
+    {
+      "{{ site.resume_url }}": "Resume Opened",
+      "{{ site.linkedin_url }}": "LinkedIn Profile Click",
+      "{{ site.github_url }}": "GitHub Profile Click",
+      "mailto:{{ site.email_address }}": "Email Click"
+    }
+  </script>
+  <script defer src="{{ '/_static/js/umami-tracking.js' | relative_url }}"></script>
 
   <!-- Favicon links -->
   <link rel="icon" type="image/png" sizes="16x16" href="{{ '/_static/img/favicon/favicon-16x16.png' | relative_url }}" />

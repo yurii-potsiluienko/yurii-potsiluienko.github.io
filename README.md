@@ -84,7 +84,7 @@ Liquid runs **even inside HTML comments** (`<!-- -->`). If you comment out code 
 │
 ├── _static/             # Assets copied as-is to the site
 │   ├── css/style.css    # Custom styles
-│   ├── js/              # theme.js, theme-init.js (dark mode), main.js
+│   ├── js/              # theme.js (dark mode), umami-tracking.js (analytics)
 │   └── img/
 │       ├── profile.jpg
 │       ├── favicon/     # Favicon sizes used in the layout
