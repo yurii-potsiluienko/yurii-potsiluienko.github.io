@@ -200,6 +200,43 @@ Reorder or remove lines to change what appears.
 
 ---
 
+## Analytics
+
+This site uses [Umami](https://umami.is/) for privacy-friendly analytics. Umami doesn't use cookies and doesn't collect personal data. It only counts page views and the link clicks listed below.
+
+### Tracked events
+
+Clicks on these links are sent as custom events. The events are matched by the link's URL, so any link to one of these URLs is tracked wherever it appears on the page.
+
+| Link | Event name |
+| --- | --- |
+| Resume (`resume_url`) | `Resume Opened` |
+| LinkedIn (`linkedin_url`) | `LinkedIn Profile Click` |
+| GitHub (`github_url`) | `GitHub Profile Click` |
+| Email (`mailto:` + `email_address`) | `Email Click` |
+
+The URLs come from [`_config.yml`](_config.yml). The event names are set in the JSON block in [`_layouts/default.html`](_layouts/default.html), and the click handler is in [`_static/js/umami-tracking.js`](_static/js/umami-tracking.js).
+
+To track a new link, add its URL and event name to that JSON block. Don't add `data-umami-event` attributes to the HTML.
+
+### Opting out in your browser
+
+To stop your own visits from being tracked in a specific browser, run this in the browser console on the site:
+
+```js
+localStorage.setItem('umami.disabled', 1);
+```
+
+To turn tracking back on in that browser, run:
+
+```js
+localStorage.removeItem('umami.disabled');
+```
+
+The setting applies only to the browser where you run it.
+
+---
+
 ## Notes and known quirks
 
 - **About section is hidden.** `_includes/about.html` exists, but `index.html` does not include it, and the "About" link in `header.html` is commented out to match. To show About again, add `{% include about.html %}` to `index.html` (e.g. above the skills include) and uncomment the nav link in `header.html`.
