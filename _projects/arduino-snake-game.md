@@ -8,5 +8,5 @@ skills:
   - C++
   - SPI
 repo_url: https://github.com/yurii-potsiluienko/arduino_snake-game
-order: 4
+order: 5
 ---
